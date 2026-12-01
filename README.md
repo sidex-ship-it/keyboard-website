@@ -29,3 +29,7 @@ The homepage, collection, keyboard configurator and mouse page share the same ca
 ## Validation
 
 Run `node scripts/test-catalog.mjs` and `node scripts/test-geometry.mjs`. These check all ten variants, 81/68-key layouts, photo bounds and source assets, three GLB structures, and finite vertices/normals/bounds for every actual model. Syntax, import paths and static page links were also checked. The supplied photo viewports were rendered and visually inspected. Interactive browser/GPU verification was unavailable in the selected managed environment; geometry tests do not claim to verify device rendering.
+
+## Mouse photo outline correction
+
+Mouse photos use complete, color-independent silhouettes reviewed across all three finishes. The earlier per-color brightness extraction removed bright button surfaces, thumb buttons, wheel edges and rear trim from Navy / Silver and Forest / Gold views. All six angles now share the complete source silhouette and framing; original JPEGs are unchanged. Run `node scripts/test-mouse-photos.mjs` to verify the restored details across all 18 views. Before/after SVG renders reproduced the reported front and side defects and verified their correction.

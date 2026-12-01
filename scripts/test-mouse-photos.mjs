@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';
+import {photos} from '../dist/photo-data.js';
+import {product,photo} from '../dist/catalog.js';
+// Landmarks on the full left/right button surfaces, thumb button, wheel and rear shell.
+const landmarks={"front": [[1032, 584], [1020, 590], [1090, 585], [1085, 624], [1050, 679], [1085, 708]], "left": [[111, 617], [145, 621], [206, 609], [300, 630], [68, 677]], "right": [[786, 618], [750, 613], [530, 650], [640, 615]], "top": [[620, 65], [754, 65], [585, 176], [589, 239], [686, 291], [680, 410]], "angle": [[178, 232], [287, 246], [340, 237], [334, 184], [444, 282]], "rear": [[1040, 182], [1115, 190], [1000, 246], [1198, 285], [1082, 341]]};
+function inside(path,[x,y]){const n=path.match(/-?\d+(?:\.\d+)?/g).map(Number);const p=Array.from({length:n.length/2},(_,i)=>[n[i*2],n[i*2+1]]);let odd=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [ax,ay]=p[i],[bx,by]=p[j];if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)odd=!odd;}return odd;}
+let checked=0;for(const color of ['black-cherry','navy-silver','forest-gold'])for(const [view,points] of Object.entries(landmarks)){const ref=photos['mouse-'+color][view];assert.equal(ref.mask,photos['mouse-black-cherry'][view].mask,'A bright finish must not change the outline');assert.ok(ref.mask.endsWith('Z'));for(const point of points){assert.ok(inside(ref.mask,point),`${color}/${view}: detail clipped at ${point}`);const [x,y,w,h]=ref.rect;assert.ok(point[0]>=x&&point[0]<=x+w&&point[1]>=y&&point[1]<=y+h);}assert.ok(photo(product('mouse',color),view,'regression-'+checked).includes(ref.mask));checked++;}
+console.log(`PASS: all ${checked} mouse photo views preserve button, wheel, trim and shell landmarks without finish-dependent cutouts.`);

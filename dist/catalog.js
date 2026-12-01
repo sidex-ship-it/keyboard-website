@@ -1,4 +1,4 @@
-import {photos} from './photo-data.js';
+import {photos} from './photo-data.js?v=mouse-outlines-2';
 export const collectionVersion='montset-reference-2026-12';
 const signatureColors=[
  {id:'black-cherry',name:'Black / Cherry',shell:'#202326',trim:'#8d1934',caps:'#ece3d5',modifier:'#222526',accent:'#801b32',ink:'#28251f',file:'signature-black-cherry'},
