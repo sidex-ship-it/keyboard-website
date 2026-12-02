@@ -33,3 +33,11 @@ Run `node scripts/test-catalog.mjs` and `node scripts/test-geometry.mjs`. These 
 ## Mouse photo outline correction
 
 Mouse photos use complete, color-independent silhouettes reviewed across all three finishes. The earlier per-color brightness extraction removed bright button surfaces, thumb buttons, wheel edges and rear trim from Navy / Silver and Forest / Gold views. All six angles now share the complete source silhouette and framing; original JPEGs are unchanged. Run `node scripts/test-mouse-photos.mjs` to verify the restored details across all 18 views. Before/after SVG renders reproduced the reported front and side defects and verified their correction.
+
+## Custom designs and switch guides
+
+`custom-designs.html` offers a local concept studio: choose a collection reference, monogram/celestial/linework direction, personal mark, legend preference and switch feel; view a concept sketch; save a local draft; copy or download a plain-text brief. It does not submit enquiries or create orders. Keyboard references and mouse artwork stay separate from the unchanged product photos and 3D models.
+
+`switches.html` explains linear, tactile and clicky feel with interactive profiles, illustrative force curves, a simulated sound preview and terminology. It makes no claims about fitted switch models, measured forces or hot-swap compatibility. A selected feel carries into the custom brief.
+
+The homepage, navigation and product pages link to the new guides. Privacy and FAQ copy describe local drafts and unconfirmed production options. Drafts use the separate `montset-custom-brief-v1` local-storage key. Run `node scripts/test-guides.mjs` for brief validation, round-trip data, escaped preview text, guide content and entry-page checks. All nine model/pattern concept illustrations were rendered and inspected separately from browser testing.
