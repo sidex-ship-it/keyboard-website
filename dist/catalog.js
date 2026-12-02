@@ -1,4 +1,5 @@
 import {photos} from './photo-data.js?v=mouse-outlines-2';
+import {photoAssets} from './photo-assets.js';
 export const collectionVersion='montset-reference-2026-12';
 const signatureColors=[
  {id:'black-cherry',name:'Black / Cherry',shell:'#202326',trim:'#8d1934',caps:'#ece3d5',modifier:'#222526',accent:'#801b32',ink:'#28251f',file:'signature-black-cherry'},
@@ -16,7 +17,10 @@ export const families=[
 ];
 export function product(familyId='signature',colorId){const family=families.find(f=>f.id===familyId)||families[0];const color=family.colors.find(c=>c.id===colorId)||family.colors[0];return {...family,color};}
 export function href(p){return '/'+(p.id==='mouse'?'mouse.html':'configure.html')+'?product='+p.id+'&color='+p.color.id;}
-export function photo(p,view=p.views[0],id='photo'){const ref=photos[p.color.file][view]||photos[p.color.file][p.views[0]];const [x,y,w,h]=ref.rect,mask=ref.mask?`<path d="${ref.mask}"/>`:`<rect x="${x+5}" y="${y+6}" width="${w-10}" height="${h-16}" rx="${ref.round||12}"/>`;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-label="${p.name} in ${p.color.name}, ${view} reference view"><defs><clipPath id="${id}">${mask}</clipPath></defs><svg width="900" height="440" viewBox="${ref.rect.join(' ')}" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="${ref.file}" width="${ref.size[0]}" height="${ref.size[1]}" clip-path="url(#${id})"/></svg></svg>`;}
+// A smaller derivative serves compact screens; exports explicitly request the 4K master.
+export function photoAsset(p,view=p.views[0],edge){const views=photoAssets[p.color.file];const candidates=views[view]||views[p.views[0]];const target=edge??(typeof window==='undefined'?3840:window.innerWidth*(window.devicePixelRatio||1));return candidates.find(a=>a.edge>=target)||candidates.at(-1);}
+export function photo(p,view=p.views[0],id='photo',edge){const ref=photos[p.color.file][view]||photos[p.color.file][p.views[0]],asset=photoAsset(p,view,edge);const [x,y,w,h]=ref.rect,mask=ref.mask?`<path d="${ref.mask}"/>`:`<rect x="${x+5}" y="${y+6}" width="${w-10}" height="${h-16}" rx="${ref.round||12}"/>`;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-label="${p.name} in ${p.color.name}, ${view} reference view"><defs><clipPath id="${id}">${mask}</clipPath></defs><svg width="900" height="440" viewBox="${ref.rect.join(' ')}" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="${asset.file}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" clip-path="url(#${id})"/></svg></svg>`;}
+
 function row(labels,weights,y,r){const gap=4,x0=28,unit=(846-gap*(labels.length-1))/weights.reduce((a,b)=>a+b,0);let x=x0;return labels.map((label,i)=>{const key={label,x,y,w:weights[i]*unit,h:44,row:r};x+=key.w+gap;return key;});}
 const rows=[
  ['~ Ё','1 !','2 @','3 #','4 $','5 %','6 ^','7 &','8 *','9 (','0 )','− _','= +','Backspace','Del'],

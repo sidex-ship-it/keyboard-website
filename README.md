@@ -25,10 +25,13 @@ Run `python3 -m http.server 3000 --directory dist`. No dependency install or bui
 - `dist/fonts/`: Latin/Cyrillic subsets of Noto Sans Display, renamed Montset Interface, under the included SIL Open Font License notices.
 - `scripts/export-mice.mjs`: regenerate the three current mouse GLBs.
 
-Original JPEG references are unchanged. Retired product URLs redirect to the current catalog. No prices, stock, shipping or manufacturing specifications are invented.
+Original JPEG references are unchanged. Every one of the 25 product views also has a transparent WebP at 1920 and 3840 pixels on its longest edge, shared by product pages, hero imagery, catalog cards and saved selections. The original framing and reviewed mouse outlines are preserved. Compact screens receive the smaller derivative; high-density large screens receive 4K. Product pages offer a full-resolution photo download and embed the 4K master in exported cards.
+
+These are source-faithful Lanczos upscales with restrained sharpening, not native 4K captures or newly generated product details. The originals range from 590 to 1280 pixels across; upscaling cannot recover missing detail. To regenerate, make `sharp` available and run `node scripts/build-photo-assets.mjs` (or set `MONTSET_SHARP_MODULE` to its installed module path). The checked-in assets require no runtime image processing or build. Retired product URLs redirect to the current catalog. No prices, stock, shipping or manufacturing specifications are invented.
 
 ## Checks
 
+- `node scripts/test-photo-assets.mjs`: all 50 WebP dimensions, alpha, framing, responsive selection and full-resolution downloads.
 - `node scripts/test-visual-catalog.mjs`: catalog views, filters, search, preview state, saved-card identity, escaped input and removed-page behavior.
 - `node scripts/test-motion.mjs`: reduced-motion visibility, latest-photo selection, animation cancellation and detached targets.
 - `node scripts/test-mouse-photos.mjs`: full mouse details in all 18 reference views.
