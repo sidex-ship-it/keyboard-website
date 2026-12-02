@@ -1,43 +1,38 @@
-# montset — the new collection
+# montset — visual collection
 
-A responsive, buildless catalog for the supplied December 2026 references. The previous product collection and its imagery, model files, selectors and scripts have been replaced.
+A buildless, product-first catalog for Signature Keyboard, Orbit Keyboard and Signature Mouse. The ten reference colorways, original product photography, 2K interactive models, mouse silhouette repairs, saved selections and downloads are preserved.
 
-The current catalog contains:
+## Visual direction
 
-- **Signature Keyboard:** 81 English/Russian keys and a rotary dial, in Black / Cherry, Navy / Silver and Forest / Gold.
-- **Signature Mouse:** three matching colorways with six original reference views each, interactive 3D and downloadable GLB models.
-- **Orbit Keyboard:** 68 English/Russian keys with celestial artwork, in Midnight, Wine, Graphite and Sand.
+Locally hosted interface fonts, a light studio palette with a deep-green Orbit feature, larger product imagery and concise copy. The homepage includes floating product photography, coordinated color previews and a focused collection. Scroll reveals, card hover motion, photo transitions, a scroll-progress line and mobile-menu motion use CSS and native browser APIs. Product floating pauses outside the viewport; reduced-motion preferences disable movement and leave all content visible.
 
-The montset brand, wordmark and Vercel configuration are preserved. No new prices or unverified production specifications are introduced. Previous browser-local saved builds are left untouched; the replacement catalog uses a separate storage key so retired products do not reappear.
+The catalog offers model and colorway views, keyboard/mouse filters, model/color search, palette previews and quick saves. Search and filters preserve the input focus and update only the product grid. Search terms are escaped. Preview requests ignore stale image loads so rapidly changing colors cannot show an earlier selection. Saved selections retain the `montset-studio-v3` storage key.
+
+The former information pages redirect to the catalog. Their content, form, audio controls, scripts and navigation entries have been removed. The public site does not offer a design-request service or switch-selection advice.
 
 ## Run and publish
 
-Run `python3 -m http.server 3000 --directory dist` from the repository root. No install or build step is needed. Vercel serves `dist`; pushes to the production `main` branch trigger deployment.
+Run `python3 -m http.server 3000 --directory dist`. No dependency install or build is needed. Vercel serves `dist` from the production `main` branch.
 
 ## Source
 
-- `dist/catalog.js`: the only current product definitions, colorways, 81/68-key layouts and shared key artwork.
-- `dist/photo-data.js`: viewports and silhouette clipping paths for the seven unmodified supplied JPEGs in `dist/pictures/`. Each preview shows one product, with no synthetic recoloring.
-- `dist/app.js`: collection, model/color selection, matching products, local saved builds, share links, sound previews and self-contained SVG build cards.
-- `dist/studio.js`: photo/3D switching, cancellable renderer loading and the layered fallback for devices without WebGL. It imports the shared catalog directly.
-- `dist/product-3d.js`: continuous sculpted keycaps, coordinated trim and dial, celestial textures, demand-driven rendering and graphics cleanup.
-- `dist/signature-mouse-model.js`: the current mouse shell, split buttons, pinstriping, scroll wheel, side buttons and USB-C opening.
-- `scripts/export-mice.mjs`: regenerates the three current mouse GLBs in metre units. Model dimensions are visual approximations, not manufacturing CAD.
+- `dist/app.js`: pages, product selection, catalog state, palette interactions, favorites and downloads.
+- `dist/catalog-view.js`: pure catalog queries and product-card rendering.
+- `dist/motion.js`: reveal observers, viewport-aware motion, photo preloading and cancellation.
+- `dist/catalog.js` and `dist/photo-data.js`: reference products, artwork, 81/68-key layouts and complete mouse silhouettes.
+- `dist/studio.js`: photo/3D switching and the layered fallback.
+- `dist/product-3d.js`, `dist/keycap-geometry.js`, `dist/signature-mouse-model.js`: the existing model geometry and demand-driven renderer.
+- `dist/fonts/`: Latin/Cyrillic subsets of Noto Sans Display, renamed Montset Interface, under the included SIL Open Font License notices.
+- `scripts/export-mice.mjs`: regenerate the three current mouse GLBs.
 
-The homepage, collection, keyboard configurator and mouse page share the same catalog and renderer. Retired palette and mouse URLs redirect to the replacement collection. Product photos are the default, with a single interactive 3D view available on request. The drawing buffer has a 2K longest edge, within device GPU limits. Graphics resources are released on return to photos or when the page is hidden.
+Original JPEG references are unchanged. Retired product URLs redirect to the current catalog. No prices, stock, shipping or manufacturing specifications are invented.
 
-## Validation
+## Checks
 
-Run `node scripts/test-catalog.mjs` and `node scripts/test-geometry.mjs`. These check all ten variants, 81/68-key layouts, photo bounds and source assets, three GLB structures, and finite vertices/normals/bounds for every actual model. Syntax, import paths and static page links were also checked. The supplied photo viewports were rendered and visually inspected. Interactive browser/GPU verification was unavailable in the selected managed environment; geometry tests do not claim to verify device rendering.
+- `node scripts/test-visual-catalog.mjs`: catalog views, filters, search, preview state, saved-card identity, escaped input and removed-page behavior.
+- `node scripts/test-motion.mjs`: reduced-motion visibility, latest-photo selection, animation cancellation and detached targets.
+- `node scripts/test-mouse-photos.mjs`: full mouse details in all 18 reference views.
+- `node scripts/test-catalog.mjs`: reference assets, layout bounds and GLB structure.
+- `node scripts/test-geometry.mjs`: finite model vertices, normals and bounds.
 
-## Mouse photo outline correction
-
-Mouse photos use complete, color-independent silhouettes reviewed across all three finishes. The earlier per-color brightness extraction removed bright button surfaces, thumb buttons, wheel edges and rear trim from Navy / Silver and Forest / Gold views. All six angles now share the complete source silhouette and framing; original JPEGs are unchanged. Run `node scripts/test-mouse-photos.mjs` to verify the restored details across all 18 views. Before/after SVG renders reproduced the reported front and side defects and verified their correction.
-
-## Custom designs and switch guides
-
-`custom-designs.html` offers a local concept studio: choose a collection reference, monogram/celestial/linework direction, personal mark, legend preference and switch feel; view a concept sketch; save a local draft; copy or download a plain-text brief. It does not submit enquiries or create orders. Keyboard references and mouse artwork stay separate from the unchanged product photos and 3D models.
-
-`switches.html` explains linear, tactile and clicky feel with interactive profiles, illustrative force curves, a simulated sound preview and terminology. It makes no claims about fitted switch models, measured forces or hot-swap compatibility. A selected feel carries into the custom brief.
-
-The homepage, navigation and product pages link to the new guides. Privacy and FAQ copy describe local drafts and unconfirmed production options. Drafts use the separate `montset-custom-brief-v1` local-storage key. Run `node scripts/test-guides.mjs` for brief validation, round-trip data, escaped preview text, guide content and entry-page checks. All nine model/pattern concept illustrations were rendered and inspected separately from browser testing.
+These checks do not replace browser/GPU verification, which is unavailable in the selected managed environment.

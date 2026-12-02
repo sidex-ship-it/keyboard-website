@@ -6,7 +6,7 @@ const signatureColors=[
  {id:'forest-gold',name:'Forest / Gold',shell:'#153c2c',trim:'#d8b68c',caps:'#eee2cb',modifier:'#153c2c',accent:'#d8b68c',ink:'#293025',file:'signature-forest-gold'}
 ];
 export const families=[
- {id:'signature',name:'Signature Keyboard',short:'Signature',kind:'keyboard',tag:'A considered classic',description:'Cream bilingual keycaps, a fine perimeter line and a tactile metal dial. Three complete colorways, each with a matching mouse.',features:['81-key layout with a rotary dial','English + Russian legends','Coordinated case, modifiers and accents'],colors:signatureColors,views:['top']},
+ {id:'signature',name:'Signature Keyboard',short:'Signature',kind:'keyboard',tag:'A considered classic',description:'Cream bilingual keycaps, a fine perimeter line and a metal dial. Three complete colorways, each with a matching mouse.',features:['81-key layout with a rotary dial','English + Russian legends','Coordinated case, modifiers and accents'],colors:signatureColors,views:['top']},
  {id:'orbit',name:'Orbit Keyboard',short:'Orbit',kind:'keyboard',tag:'A little further out',description:'Constellations, moon phases and orbital lines on a compact bilingual keyboard. Four complete palettes, each with its own atmosphere.',features:['68-key compact layout','English + Russian legends','Celestial artwork on the spacebar and modifiers'],views:['top'],colors:[
   {id:'midnight',name:'Midnight',shell:'#202d40',trim:'#788596',caps:'#303a45',modifier:'#303a45',ink:'#d9d4c2',file:'orbit-midnight'},
   {id:'wine',name:'Wine',shell:'#5e2632',trim:'#966777',caps:'#e6d8c6',modifier:'#5a2632',ink:'#332925',file:'orbit-wine'},
