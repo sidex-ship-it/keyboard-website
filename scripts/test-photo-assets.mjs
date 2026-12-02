@@ -9,6 +9,7 @@ for(const family of families)for(const color of family.colors){
  for(const view of family.views){
   const ref=photos[color.file][view],assets=photoAssets[color.file][view];
   assert.deepEqual(assets.map(a=>a.edge),[1920,3840]);views++;
+  if(family.id==='orbit'){assert.ok(ref.size[0]>=1920,'Orbit must use a detailed source, not a crop from the old small sheet');assert.ok(ref.file.startsWith('/pictures/enhanced/'));assert.ok(assets.every(a=>a.file.includes('enhanced-v1')),'Version the replacement URLs to avoid stale blurry images');}
   for(const a of assets){
    const b=await readFile(new URL('../dist'+a.file,import.meta.url));
    assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');
