@@ -4,7 +4,7 @@ A buildless, product-first catalog for Signature Keyboard, Orbit Keyboard and Si
 
 ## Visual direction
 
-Locally hosted interface fonts, a light studio palette with a deep-green Orbit feature, larger product imagery and concise copy. The homepage includes floating product photography, coordinated color previews and a focused collection. Scroll reveals, card hover motion, photo transitions, a scroll-progress line and mobile-menu motion use CSS and native browser APIs. Product floating pauses outside the viewport; reduced-motion preferences disable movement and leave all content visible.
+Locally hosted interface fonts, a light studio palette with a deep-green Orbit feature, larger product imagery and concise copy. The homepage pairs locally hosted Newsreader display type with a three-slide showcase. It remembers a finish per slide and links directly to the chosen color in the 3D viewer with #3d. Scroll reveals, card hover motion, photo transitions, a scroll-progress line and mobile-menu motion use CSS and native browser APIs. Product floating pauses outside the viewport; reduced-motion preferences disable movement and leave all content visible.
 
 The catalog offers model and colorway views, keyboard/mouse filters, model/color search, palette previews and quick saves. Search and filters preserve the input focus and update only the product grid. Search terms are escaped. Preview requests ignore stale image loads so rapidly changing colors cannot show an earlier selection. Saved selections retain the `montset-studio-v3` storage key.
 
@@ -16,13 +16,14 @@ Run `python3 -m http.server 3000 --directory dist`. No dependency install or bui
 
 ## Source
 
+- `dist/showcase.js`: featured products, matching previews and 3D deep links.
 - `dist/app.js`: pages, product selection, catalog state, palette interactions, favorites and downloads.
 - `dist/catalog-view.js`: pure catalog queries and product-card rendering.
 - `dist/motion.js`: reveal observers, viewport-aware motion, photo preloading and cancellation.
 - `dist/catalog.js` and `dist/photo-data.js`: reference products, artwork, 81/68-key layouts and complete mouse silhouettes.
 - `dist/studio.js`: photo/3D switching and the layered fallback.
-- `dist/product-3d.js`, `dist/keycap-geometry.js`, `dist/signature-mouse-model.js`: the existing model geometry and demand-driven renderer.
-- `dist/fonts/`: Latin/Cyrillic subsets of Noto Sans Display, renamed Montset Interface, under the included SIL Open Font License notices.
+- `dist/product-3d.js`, `dist/keycap-geometry.js`, `dist/signature-mouse-model.js`: sculpted keycaps, beveled rotary dial, shell details, studio reflections and a demand-driven renderer. The camera fits projected model bounds, preserves the angle across color changes and offers top, side, reset and one-turn controls. Reduced motion skips transitions and hides the spin control.
+- `dist/fonts/`: Latin/Cyrillic subsets of Noto Sans Display, renamed Montset Interface, and Newsreader Latin regular and italic under the included SIL Open Font License notices.
 - `scripts/export-mice.mjs`: regenerate the three current mouse GLBs.
 
 Original JPEG references are unchanged. Every one of the 25 product views also has a transparent WebP at 1920 and 3840 pixels on its longest edge, shared by product pages, hero imagery, catalog cards and saved selections. Product framing and reviewed mouse outlines are preserved. Compact screens receive the smaller derivative; high-density large screens receive 4K. Product pages offer a full-resolution photo download and embed the 4K master in exported cards.
@@ -37,5 +38,6 @@ Signature and mouse images use source-faithful Lanczos upscales with restrained 
 - `node scripts/test-mouse-photos.mjs`: full mouse details in all 18 reference views.
 - `node scripts/test-catalog.mjs`: reference assets, layout bounds and GLB structure.
 - `node scripts/test-geometry.mjs`: finite model vertices, normals and bounds.
+- `node scripts/test-framing.mjs`: camera framing across four aspect ratios, elevations and a complete rotation.
 
-These checks do not replace browser/GPU verification, which is unavailable in the selected managed environment.
+For browser verification try the featured color controls and View in 3D, switch between products, drag the model, use arrow keys and check the angle controls. Try reduced motion and a browser without WebGL to verify the simplified preview.
